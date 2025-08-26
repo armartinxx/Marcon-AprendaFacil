@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Professor Marcon - Aprenda Fácil</title>
+    <meta name="description"
+        content="Professor particular de exatas para universitários. Aulas práticas, didáticas e acompanhamento personalizado para você vencer nas exatas." />
+    <meta name="keywords"
+        content="professor de matemática, aulas de exatas, tutor particular, aulas online, cálculo, física, estatística" />
+    <meta name="author" content="Professor Marcon" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#3388d3" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Professor Marcon - Aprenda Fácil" />
+    <meta property="og:description" content="Transforme dificuldades em conquistas com aulas práticas e didáticas." />
+    <meta property="og:image" content="image-copy-5.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <!-- Performance: fonts & hero -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80"
+        imagesrcset="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80 1200w" />
+
+    <style>
+        :root {
+            --primary: #3388d3;
+            --secondary: #276fb1;
+            --whatsapp: #25d366;
+            --bg: #f7f9fc;
+            --text: #333;
+            --muted: #6b7280;
+            --card: #fff;
+            --radius: 12px;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text)
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            height: 55px
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding: 0;
+            margin: 0
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: 600;
+            padding: 8px 6px;
+            border-radius: 8px;
+            transition: background .2s, color .2s
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: rgba(255, 255, 255, .15);
+            color: #ffeb8a
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer
+        }
+
+        .menu-toggle div {
+            width: 26px;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px
+        }
+
+        @media (max-width: 860px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                right: 20px;
+                top: 70px;
+                background: var(--primary);
+                border-radius: 12px;
+                padding: 14px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+                flex-direction: column;
+                width: min(85vw, 320px)
+            }
+
+            nav ul.active {
+                display: flex;
+                animation: slideIn .25s ease
+            }
+
+            .menu-toggle {
+                display: flex
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px
+        }
+
+        section h2 {
+            font-size: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
+            text-align: center;
+            color: var(--primary);
+            margin: 0 0 36px
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px;
+            background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            isolation: isolate;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .55));
+            z-index: -1
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3rem);
+            margin: 0 0 14px
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: 0 auto 26px;
+            font-size: 1.05rem
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: .25s;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .18)
+        }
+
+        .btn.whatsapp {
+            background: var(--whatsapp);
+            color: #fff
+        }
+
+        .btn.whatsapp:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05)
+        }
+
+        .btn.outline {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff
+        }
+
+        .btn.outline:hover {
+            background: rgba(255, 255, 255, .1)
+        }
+
+        /* Scrollers (universidades, matérias, depoimentos) */
+        .scroller {
+            display: flex;
+            gap: 16px;
+            overflow: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 8px
+        }
+
+        .scroller::-webkit-scrollbar {
+            height: 8px
+        }
+
+        .scroller::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 20px
+        }
+
+        .arrows {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin: 8px 0 0
+        }
+
+        /* Universidades */
+        .uni-card {
+            flex: 0 0 220px;
+            scroll-snap-align: start;
+            background: var(--card);
+            border-radius: var(--radius);
+            text-align: center;
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+            transition: transform .25s, box-shadow .25s
+        }
+
+        .uni-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .12)
+        }
+
+        .uni-card img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px
+        }
+
+        /* Sobre */
+        .sobre {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 28px;
+            align-items: center
+        }
+
+        .sobre img {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12)
+        }
+
+        .bullets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 16px
+        }
+
+        .bullet {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .06)
+        }
+
+        .bullet strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 6px
+        }
+
+        @media (max-width:860px) {
+            .sobre {
+                grid-template-columns: 1fr;
+                text-align: center
+            }
+        }
+
+        /* Matérias */
+        .mat-card {
+            flex: 0 0 220px;
+            scroll-snap-align: start;
+            background: var(--primary);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            transition: transform .25s, background .25s
+        }
+
+        .mat-card:hover {
+            transform: translateY(-4px);
+            background: var(--secondary)
+        }
+
+        .mat-card small {
+            display: block;
+            opacity: .9;
+            margin-top: 6px
+        }
+
+        /* Como funcionam as aulas */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px
+        }
+
+        .step {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .06)
+        }
+
+        .step h3 {
+            margin: 0 0 8px;
+            color: var(--primary);
+            font-size: 1.1rem
+        }
+
+        /* Depoimentos */
+        .dep-card {
+            flex: 0 0 320px;
+            scroll-snap-align: start;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .08)
+        }
+
+        .dep-name {
+            margin-top: 10px;
+            font-weight: 600;
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        /* Planos */
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px
+        }
+
+        .plan {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+            position: relative
+        }
+
+        .plan h3 {
+            margin: 0 0 6px
+        }
+
+        .price {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 10px 0 14px
+        }
+
+        .plan ul {
+            margin: 0 0 16px 18px
+        }
+
+        .plan .btn {
+            display: block;
+            text-align: center
+        }
+
+        /* Blog */
+        .blog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px
+        }
+
+        .post {
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .06)
+        }
+
+        .post img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover
+        }
+
+        .post .pbody {
+            padding: 14px
+        }
+
+        /* Contato */
+        .contato {
+            max-width: 680px
+        }
+
+        .contato form {
+            display: grid;
+            gap: 12px
+        }
+
+        .contato input,
+        .contato textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #fff
+        }
+
+        .contato input:focus,
+        .contato textarea:focus {
+            outline: 2px solid var(--primary)
+        }
+
+        .contato .btn {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .contato .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px)
+        }
+
+        /* Footer */
+        footer {
+            background: #0b2239;
+            color: #cbd5e1;
+            padding: 28px 20px
+        }
+
+        .foot {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: center
+        }
+
+        .foot small {
+            color: #93a4b8
+        }
+
+        /* Botões flutuantes */
+        #topBtn,
+        #zapFloat {
+            position: fixed;
+            right: 18px;
+            z-index: 999;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+            border: none
+        }
+
+        #topBtn {
+            bottom: 80px;
+            background: var(--secondary);
+            display: none
+        }
+
+        #zapFloat {
+            bottom: 24px;
+            background: var(--whatsapp)
+        }
+
+        .visually-hidden {
+            position: absolute !important;
+            height: 1px;
+            width: 1px;
+            overflow: hidden;
+            clip: rect(1px, 1px, 1px, 1px);
+            white-space: nowrap
+        }
+
+        <style>
+
+        /* Elementos laterais */
+        .side-image {
+            position: fixed;
+            top: 120px;
+            width: 160px;
+            opacity: 0.9;
+            z-index: 50;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .side-image:hover {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .side-left {
+            left: 0;
+        }
+
+        .side-right {
+            right: 0;
+        }
+
+        .side-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 1100px) {
+            .side-image {
+                display: none;
+                /* Esconde no celular/tablet para não atrapalhar */
+            }
+        }
+    </style>
+
+    </style>
+
+    <!-- JSON-LD (dados estruturados) -->
+    <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Professor Marcon",
+    "jobTitle":"Professor particular de exatas",
+    "description":"Aulas de matemática, física, cálculo e estatística para universitários.",
+    "areaServed":"Brasil",
+    "url":"https://exemplo.com",
+    "sameAs":[]
+  }
+  </script>
+</head>
+
+<body>
+    <!-- Imagens laterais -->
+
+    </div>
+
+    <div class="side-image side-right">
+        <img src="image copy 11.png" alt="Decoração lateral direita - livros e estudo" loading="lazy" />
+    </div>
+
+    <!-- Header -->
+    <header>
+        <img src="image copy 7.png" class="logo" alt="Logo do Professor Marcon Aprenda Fácil" />
+        <nav aria-label="Navegação principal">
+            <ul id="navList">
+                <li><a href="#inicio" class="active">Início</a></li>
+                <li><a href="#universidades">Universidades</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#materias">Matérias</a></li>
+                <li><a href="#como-funciona">Como funciona</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"
+            aria-controls="navList">
+            <div></div>
+            <div></div>
+            <div></div>
+        </button>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero" role="banner">
+        <h1>Professor de Exatas para Universitários com dificuldades</h1>
+        <p>Transformo matemática e física em algo mais leve, simples e acessível. Acompanhamento próximo, listas
+            comentadas e treino direcionado pra sua prova.</p>
+        <div class="cta-row">
+            <a class="btn whatsapp"
+                href="https://wa.me/21998711499?text=Ol%C3%A1%20Professor%20Marcon!%20Quero%20saber%20sobre%20as%20aulas.%20"
+                target="_blank" rel="noopener">💬 Fale no WhatsApp</a>
+            <a class="btn outline" href="#planos">Ver planos</a>
+        </div>
+    </section>
+
+    <!-- Universidades -->
+    <section id="universidades" aria-labelledby="t-unis">
+        <h2 id="t-unis">Universidades atendidas</h2>
+        <div class="arrows">
+            <button class="btn outline" data-scroll="#unis">◀</button>
+            <button class="btn outline" data-scroll="#unis" data-dir="right">▶</button>
+        </div>
+        <div id="unis" class="scroller" role="list">
+            <article class="uni-card" role="listitem">
+                <img src="image.png" alt="Logo UNIVASSOURAS" loading="lazy" />
+                <strong>UNIVASSOURAS</strong>
+            </article>
+            <article class="uni-card" role="listitem">
+                <img src="image copy.png" alt="Logo UNIFAA" loading="lazy" />
+                <strong>UNIFAA</strong>
+            </article>
+            <article class="uni-card" role="listitem">
+                <img src="image copy 2.png" alt="Logo UNIFOA" loading="lazy" />
+                <strong>UNIFOA</strong>
+            </article>
+            <article class="uni-card" role="listitem">
+                <img src="image copy 3.png" alt="Logo UGB" loading="lazy" />
+                <strong>UGB</strong>
+            </article>
+            <article class="uni-card" role="listitem">
+                <img src="image copy 5.png" alt="Outras instituições" loading="lazy" />
+                <strong>Outras instituições</strong>
+            </article>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" aria-labelledby="t-sobre">
+        <h2 id="t-sobre">Sobre o Professor Marcon</h2>
+        <div class="sobre">
+            <img src="image copy 6.png" alt="Foto do Professor Marcon" loading="lazy" />
+            <div>
+                <p>Sou especialista em matemática, física, cálculo e estatística para universitários. Minha metodologia
+                    foca em <strong>exercícios guiados</strong>, <strong>resolução de provas anteriores</strong> e
+                    <strong>mapas de estudo</strong> personalizados.
+                </p>
+                <div class="bullets">
+                    <div class="bullet"><strong>Didática clara</strong>Explicações diretas ao ponto, sem enrolação.
+                    </div>
+                    <div class="bullet"><strong>Plano personalizado</strong>Cronograma sob medida para sua prova.</div>
+                    <div class="bullet"><strong>Materiais inclusos</strong>Resumos e listas com gabarito comentado.
+                    </div>
+                    <div class="bullet"><strong>Suporte</strong>Tira-dúvidas entre aulas pelo WhatsApp.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matérias -->
+    <section id="materias" aria-labelledby="t-mat">
+        <h2 id="t-mat">Matérias disponíveis</h2>
+        <div class="arrows">
+            <button class="btn outline" data-scroll="#mats">◀</button>
+            <button class="btn outline" data-scroll="#mats" data-dir="right">▶</button>
+        </div>
+        <div id="mats" class="scroller">
+            <div class="mat-card"><strong>Matemática</strong><small>Álgebra, trigonometria, funções</small></div>
+            <div class="mat-card"><strong>Física</strong><small>Mecânica, eletricidade, termodinâmica</small></div>
+            <div class="mat-card"><strong>Cálculo</strong><small>Limites, derivadas, integrais</small></div>
+            <div class="mat-card"><strong>Álgebra Linear</strong><small>Matrizes, espaços vetoriais</small></div>
+            <div class="mat-card"><strong>Geometria Analítica</strong><small>Vetores e cônicas</small></div>
+            <div class="mat-card"><strong>Estatística</strong><small>Probabilidade, testes</small></div>
+        </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como-funciona" aria-labelledby="t-steps">
+        <h2 id="t-steps">Como funcionam as aulas</h2>
+        <div class="steps">
+            <div class="step">
+                <h3>1) Diagnóstico</h3>
+                <p>Entendo suas dificuldades e prazos. Definimos metas reais.</p>
+            </div>
+            <div class="step">
+                <h3>2) Plano</h3>
+                <p>Roteiro de estudo com aulas, listas e marcos semanais.</p>
+            </div>
+            <div class="step">
+                <h3>3) Aulas práticas</h3>
+                <p>Resolução guiada de exercícios e provas anteriores.</p>
+            </div>
+            <div class="step">
+                <h3>4) Revisão & simulado</h3>
+                <p>Simulados com feedback para chegar confiante na prova.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" aria-labelledby="t-dep">
+        <h2 id="t-dep">Depoimentos</h2>
+        <div class="arrows">
+            <button class="btn outline" data-scroll="#deps">◀</button>
+            <button class="btn outline" data-scroll="#deps" data-dir="right">▶</button>
+        </div>
+        <div id="deps" class="scroller" aria-live="polite">
+            <figure class="dep-card">
+                <blockquote>“Passei em Cálculo I depois de 3 reprovações. A abordagem por exercícios mudou o jogo.”
+                </blockquote>
+                <figcaption class="dep-name">João • Eng. Civil</figcaption>
+            </figure>
+            <figure class="dep-card">
+                <blockquote>“As listas comentadas e o suporte no Whats foram decisivos pra Física II.”</blockquote>
+                <figcaption class="dep-name">Maria • Medicina</figcaption>
+            </figure>
+            <figure class="dep-card">
+                <blockquote>“Cheguei sem base em álgebra linear e saí com 8,7. Recomendo!”</blockquote>
+                <figcaption class="dep-name">Pedro • Sistemas</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Planos -->
+    <section id="planos" aria-labelledby="t-plan">
+        <h2 id="t-plan">Planos</h2>
+        <div class="plans">
+            <div class="plan">
+                <h3>Express</h3>
+                <p class="price">R$ 119 / aula</p>
+                <ul>
+                    <li>1h individual</li>
+                    <li>Material da aula</li>
+                    <li>Suporte 24h (curto)</li>
+                </ul>
+                <a class="btn whatsapp" href="https://wa.me/21998711499?text=Tenho%20interesse%20no%20plano%20Express"
+                    target="_blank" rel="noopener">Quero este</a>
+            </div>
+            <div class="plan" aria-label="Plano recomendado" style="outline:2px solid var(--primary)">
+                <h3>Pro (recomendado)</h3>
+                <p class="price">R$ 329 / semana</p>
+                <ul>
+                    <li>2 aulas de 1h</li>
+                    <li>Listas + gabarito</li>
+                    <li>Suporte dedicado</li>
+                </ul>
+                <a class="btn whatsapp"
+                    href="https://wa.me/21998711499?text=Quero%20saber%20mais%20sobre%20o%20plano%20Pro" target="_blank"
+                    rel="noopener">Quero este</a>
+            </div>
+            <div class="plan">
+                <h3>Intensivo</h3>
+                <p class="price">R$ 649 / mês</p>
+                <ul>
+                    <li>2–3 aulas semanais</li>
+                    <li>Simulados e revisão</li>
+                    <li>Suporte total</li>
+                </ul>
+                <a class="btn whatsapp" href="https://wa.me/21998711499?text=Tenho%20interesse%20no%20Intensivo"
+                    target="_blank" rel="noopener">Quero este</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Dicas -->
+    <section id="blog" aria-labelledby="t-blog">
+        <h2 id="t-blog">Dicas rápidas</h2>
+        <div class="blog">
+            <article class="post">
+                <img src="image copy 8.png" alt="Caderno com derivadas" loading="lazy" />
+                <div class="pbody">
+                    <h3>Como revisar Cálculo I em 7 dias</h3>
+                    <p>Roteiro objetivo pra chegar seguro(a) na prova.</p>
+                </div>
+            </article>
+            <article class="post">
+                <img src="image copy 9.png" alt="Ilustração de forças e vetores" loading="lazy" />
+                <div class="pbody">
+                    <h3>Vetores: 5 erros que custam pontos</h3>
+                    <p>Erros comuns e como evitar na prova.</p>
+                </div>
+            </article>
+            <article class="post">
+                <img src="image copy 10.png" alt="Gráfico de barras" loading="lazy" />
+                <div class="pbody">
+                    <h3>Teste t ou z? Descubra rápido</h3>
+                    <p>Fluxo simples pra escolher o teste certo.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contato" aria-labelledby="t-contato">
+        <h2 id="t-contato">Contato</h2>
+        <form id="contatoForm" novalidate>
+            <label class="visually-hidden" for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required aria-required="true" />
+            <label class="visually-hidden" for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Seu email" required aria-required="true" />
+            <label class="visually-hidden" for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem"
+                placeholder="Conte em poucas linhas sua necessidade (matéria, prova, data...)" rows="5" required
+                aria-required="true"></textarea>
+            <button class="btn" type="submit">Enviar mensagem</button>
+            <small id="formMsg" role="status" aria-live="polite"></small>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="foot">
+            <div>
+                <strong>Professor Marcon</strong><br />
+                <small>© <span id="year"></span> Todos os direitos reservados.</small>
+            </div>
+            <div>
+                <a class="btn outline" href="#inicio" aria-label="Voltar para o início">↑ Topo</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botões flutuantes -->
+    <button id="topBtn" aria-label="Voltar ao topo">↑</button>
+    <a id="zapFloat" href="https://wa.me/21998711499?text=Ol%C3%A1%20Professor%20Marcon!" target="_blank" rel="noopener"
+        aria-label="WhatsApp flutuante">💬</a>
+
+    <!-- JS -->
+    <script>
+        // Ano no rodapé
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navList = document.getElementById('navList');
+        menuToggle?.addEventListener('click', () => {
+            const open = navList.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        // Fecha o menu ao clicar num link
+        navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('active')));
+
+        // Scroll helpers (setas de carrossel)
+        function scrollByCard(id, dir) {
+            const el = document.querySelector(id);
+            if (!el) return;
+            const card = el.querySelector(':scope > *');
+            const step = (card?.clientWidth || 240) + 16; // largura + gap
+            el.scrollBy({ left: dir === 'right' ? step : -step, behavior: 'smooth' });
+        }
+        document.querySelectorAll('[data-scroll]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                scrollByCard(btn.getAttribute('data-scroll'), btn.getAttribute('data-dir'));
+            });
+        });
+
+        // Botão voltar ao topo
+        const topBtn = document.getElementById('topBtn');
+        window.addEventListener('scroll', () => {
+            topBtn.style.display = window.scrollY > 500 ? 'grid' : 'none';
+        });
+        topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Destacar link ativo da navbar
+        const sections = [...document.querySelectorAll('section[id]')];
+        const links = [...document.querySelectorAll('nav a')];
+        const byId = id => links.find(a => a.getAttribute('href') === '#' + id);
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    links.forEach(a => a.classList.remove('active'));
+                    const link = byId(entry.target.id);
+                    link?.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
+        sections.forEach(s => io.observe(s));
+
+        // Formulário -> validação simples + WhatsApp
+        const form = document.getElementById('contatoForm');
+        const formMsg = document.getElementById('formMsg');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nome = form.nome.value.trim();
+            const email = form.email.value.trim();
+            const msg = form.mensagem.value.trim();
+            if (!nome || !email || !msg) {
+                formMsg.textContent = 'Preencha todos os campos.';
+                formMsg.style.color = '#b91c1c';
+                return;
+            }
+            formMsg.textContent = 'Redirecionando para o WhatsApp...';
+            formMsg.style.color = 'inherit';
+            const texto = encodeURIComponent(`Olá Professor Marcon! Sou ${nome} (${email}).\n\nMensagem: ${msg}`);
+            window.open(`https://wa.me/21998711499?text=${texto}`, '_blank', 'noopener');
+            form.reset();
+        });
+    </script>
+</body>
+
+</html>
